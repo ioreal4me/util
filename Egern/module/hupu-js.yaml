@@ -21,133 +21,133 @@ url_rewrites:
 
 scriptings:
   - http_request:
-      name: 虎扑
+      name: 频道自定义同步
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/device/v1/nav/updateNav'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 我的页清理
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/user/v1/more'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 热榜清理
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/buffer/hotList'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 帖子列表清理
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/topics/\d'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 话题广场清理
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/topics/topicSquareDetail'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 我的页卡片清理
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/lego/data'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 导航内容清理
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplbffapi/device/v1/nav/content'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 底栏卡片清理
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/tab/cardModule'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 评分详情去订阅卡
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplcommentapi/bpl/user/score/userspace/score/v2/detail'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 免广告弹窗关闭
       match: '(?i)^https://goblin\.hupu\.com/\d/\d\.\d\.\d+/reward-free-ad/popup'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 推荐流去广告
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/recommend/v2/getRecommendList'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 话题帖子去广告
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/topics/getTopicThreads'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 新闻流去AI工坊
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/basketballapi/news/(recommendNewsCommonList|newsCommonList)'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 比赛页签清理
       match: '(?i)^https://match-api\.hupu\.com/.*/matchallapi/liveTabList'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 底栏只留首页和我的
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/device/v1/nav/getBottomNav'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 顶部频道去视频
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bpldeviceapi/device/v1/nav/detail'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 帖子详情关问AI
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/threads/refactor/\d+'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 帖子详情关问AI
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/threads/\d+'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 搜索问AI关闭
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/deeptalkcoremsv/api/deeptalk/search/summary/precheck'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 搜索开关关问AI
       match: '(?i)^https://themis\.hupu\.com/ab'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 搜索去AI工坊
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/search/(all|v2/suggest)'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 虎扑
+      name: 底栏气泡关闭
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/bubbles/queryLatest'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
       body_required: true

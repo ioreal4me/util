@@ -9,12 +9,12 @@ request if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?(a=get
 request if ${url} ~= /^https?:\/\/api\.weibo\.cn\/2\/ad\/weibointl\?/ then reject_dict(200)
 
 [Script]
-response if ${url} ~= /^https?:\/\/api\.weibo\.cn\/2\/statuses\/.*timeline/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博轻享版去广告"
-response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_coopen_ads&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博轻享版去广告"
-response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博轻享版去广告"
-response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=search_topic&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博轻享版去广告"
-response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=user_center&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博轻享版去广告"
-response if ${url} ~= /^https?:\/\/api\.weibo\.cn\/2\/searchall\?/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博搜索去广告"
+response if ${url} ~= /^https?:\/\/api\.weibo\.cn\/2\/statuses\/.*timeline/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="时间线去广告"
+response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_coopen_ads&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="开屏广告关闭"
+response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="热搜页清理"
+response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=search_topic&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="搜索话题清理"
+response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=user_center&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="我的页清理"
+response if ${url} ~= /^https?:\/\/api\.weibo\.cn\/2\/searchall\?/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="搜索结果清理"
 
 [Mitm]
 hostname = api.weibo.cn, weibointl.api.weibo.cn

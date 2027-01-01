@@ -7,12 +7,12 @@
 ^https?:\/\/api\.weibo\.cn\/2\/ad\/weibointl\? _ reject-dict
 
 [Script]
-微博轻享版去广告 = type=http-response, pattern=^https?:\/\/api\.weibo\.cn\/2\/statuses\/.*timeline, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
-微博轻享版去广告-2 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_coopen_ads&, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
-微博轻享版去广告-3 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends&, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
-微博轻享版去广告-4 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=search_topic&, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
-微博轻享版去广告-5 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=user_center&, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
-微博搜索去广告 = type=http-response, pattern=^https?:\/\/api\.weibo\.cn\/2\/searchall\?, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
+时间线去广告 = type=http-response, pattern=^https?:\/\/api\.weibo\.cn\/2\/statuses\/.*timeline, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
+开屏广告关闭 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_coopen_ads&, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
+热搜页清理 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends&, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
+搜索话题清理 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=search_topic&, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
+我的页清理 = type=http-response, pattern=^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=user_center&, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
+搜索结果清理 = type=http-response, pattern=^https?:\/\/api\.weibo\.cn\/2\/searchall\?, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js, requires-body=true, timeout=10
 
 [MITM]
 hostname = %APPEND% api.weibo.cn, weibointl.api.weibo.cn
