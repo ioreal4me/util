@@ -1,0 +1,4 @@
+#!name = WeTalk
+hostname = api.wetalkapp.com
+^https://api\.wetalkapp\.com/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) url script-request-header https://raw.githubusercontent.com/ioreal4me/util/main/script/task/WeTalk.js
+^https://api\.wetalkapp\.com/app/getInviteCode url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/task/WeTalk.js

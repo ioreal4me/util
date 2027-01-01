@@ -1,0 +1,4 @@
+#!name = PingMe
+hostname = api.pingmeapp.net
+^https://api\.pingmeapp\.net/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) url script-request-header https://raw.githubusercontent.com/ioreal4me/util/main/script/task/PingMe.js
+^https://api\.pingmeapp\.net/app/getInviteCode url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/task/PingMe.js
