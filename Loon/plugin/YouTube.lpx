@@ -1,0 +1,34 @@
+#!name = YouTube
+#!desc = 去除信息流、搜索、Shorts广告，自定义底栏按钮。
+#!icon = https://raw.githubusercontent.com/ioreal4me/icon/main/YouTube.png
+#!system = iOS,iPadOS
+#!tag = 去广告
+
+[Argument]
+background_playback = switch,false,tag=后台播放,desc=切换 App 或锁屏后, 普通视频的音频继续播放。直播和受限内容仍由 YouTube 决定
+playback_region = select,"original","CN","HK","TW","US","JP","KR","SG","GB","DE","RU",tag=播放请求区域,desc=original 保持当前区域。只改播放请求的 client gl 参数, 出口 IP 不变。不影响去广告
+hide_home_shorts = switch,false,tag=隐藏首页 Shorts,desc=移除首页信息流的 Shorts 货架。其他页面保留, 底部 Shorts 标签有单独开关
+hide_shorts_everywhere = switch,false,tag=隐藏所有 Shorts 货架,desc=移除 App 所有信息流的 Shorts 货架, 包括使用与首页相同货架布局的搜索结果、订阅和频道页。已包含首页货架, 无需再开首页开关。单个 Shorts 结果和 Shorts 标签保留
+hide_shorts_tab = switch,false,tag=隐藏 Shorts 标签,desc=移除 App 底栏的 Shorts 按钮。Shorts 仍可从信息流和频道进入。App 会缓存底栏约一小时, 重启 App 后才能看到变化
+hide_create_button = switch,false,tag=隐藏创建按钮,desc=移除 App 底栏的创建 (+) 按钮。仍可从其他入口上传。App 会缓存底栏约一小时, 重启 App 后才能看到变化
+
+[Rule]
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$/i && ${request.method} == "POST" && ${request.header['User-Agent']} ~= /(?:^|\s)com\.google\.ios\.youtube\//i then reject_video(200)
+^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/ response-header-replace Alt-Svc clear
+
+[Script]
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-request.min.js, tag=YouTube 配置请求处理, requires-body=true, binary-body-mode=true, timeout=10, argument=[{playback_region}]
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-response.min.js, tag=YouTube Onesie 配置缓存, requires-body=true, binary-body-mode=true, timeout=10
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/player\/ad_break(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-request.min.js, tag=YouTube 播放请求与广告配置处理, requires-body=true, binary-body-mode=true, timeout=10, argument=[{playback_region}]
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-response.min.js, tag=YouTube 底栏 Shorts 标签与创建按钮, requires-body=true, binary-body-mode=true, timeout=10, argument=[{hide_shorts_tab},{hide_create_button}]
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(browse|next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-response.min.js, tag=YouTube 信息流广告与 Shorts 货架处理, requires-body=true, binary-body-mode=true, timeout=10, argument=[{hide_home_shorts},{hide_shorts_everywhere}]
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-response.min.js, tag=YouTube 播放响应与后台播放, requires-body=true, binary-body-mode=true, timeout=10, argument=[{background_playback}]
+
+[Mitm]
+hostname = youtubei.googleapis.com, youtubei-att.googleapis.com, youtube.com, www.youtube.com, m.youtube.com, music.youtube.com, *.googlevideo.com

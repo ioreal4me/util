@@ -1,0 +1,36 @@
+name: 库街区
+description: 过滤库街区广告，社区和鸣潮每日自动签到，打开 App 自动获取凭据。
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/kuro.png
+
+compat_arguments:
+  自动签到: 1
+
+url_rewrites:
+  - match: '(?i)^https://api\.kurobbs\.com/config/getOpenScreen$'
+    location: http://reject-dict/
+  - match: '(?i)^https://api\.kurobbs\.com/config/index/windows$'
+    location: http://reject-dict/
+  - match: '(?i)^https://api\.kurobbs\.com/config/search/getSearchConfig\?'
+    location: http://reject-dict/
+  - match: '(?i)^https://api\.kurobbs\.com/forum/app/topic/hotlist\?'
+    location: http://reject-dict/
+
+scriptings:
+  - http_request:
+      name: 库街区获取凭据
+      match: '^https://api\.kurobbs\.com/config/getAppConfig'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/task/kuro-sign.js
+      timeout: 10
+      env:
+        自动签到: "{{{自动签到}}}"
+  - schedule:
+      name: 库街区签到
+      cron: "1 0 * * *"
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/task/kuro-sign.js
+      timeout: 60
+      env:
+        自动签到: "{{{自动签到}}}"
+
+mitm:
+  hostnames:
+    - api.kurobbs.com

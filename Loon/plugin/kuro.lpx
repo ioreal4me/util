@@ -1,0 +1,22 @@
+#!name = 库街区
+#!desc = 过滤库街区广告，社区和鸣潮每日自动签到，打开 App 自动获取凭据。
+#!icon = https://raw.githubusercontent.com/ioreal4me/icon/main/kuro.png
+#!system = iOS,iPadOS
+#!tag = 去广告,签到
+
+[Argument]
+SIGN = switch,true,type=boolean,tag=自动签到,desc=关闭后不抓取凭据也不签到，只保留去广告
+CRON = input,"1 0 * * *",type=string,tag=签到时间,desc=cron 表达式，默认每天 0 点 1 分
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/api\.kurobbs\.com\/config\/getOpenScreen$/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.kurobbs\.com\/config\/index\/windows$/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.kurobbs\.com\/config\/search\/getSearchConfig\?/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.kurobbs\.com\/forum\/app\/topic\/hotlist\?/i then reject_dict(200)
+
+[Script]
+request if ${url} ~= /^https:\/\/api\.kurobbs\.com\/config\/getAppConfig/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/task/kuro-sign.js") with timeout=10, enable=${SIGN}, tag="库街区获取凭据"
+cron ${CRON} then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/task/kuro-sign.js") with timeout=60, enable=${SIGN}, tag="库街区签到"
+
+[Mitm]
+hostname = api.kurobbs.com

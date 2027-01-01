@@ -1,0 +1,26 @@
+#!name = 网易云音乐
+#!arguments=隐藏发现:false,隐藏漫游:true,隐藏笔记:false,隐藏关注:true,隐藏搜索:true,首页自定义名称:,我的自定义名称:,漫游自定义名称:,笔记自定义名称:,发现自定义名称:,顶部心动:true,顶部音乐:false,顶部播客:false,顶部听书:false,显示活动Tab:false,首页问候语:false,每日推荐:false,推荐歌单:false,最近常听:false,音乐合伙人:false,雷达歌单:true,排行榜:false,推荐专属歌单:false,你的专属歌单:true,私房推荐歌曲:true,红心相似歌曲:true
+#!arg select 日志级别 = info | off | error | warn | debug | all
+hostname = music.163.com, ipv4.music.163.com, interface.music.163.com, interface*.music.163.com
+host, iadmat.nosdn.127.net, reject
+host, iadmatapk.nosdn.127.net, reject
+host, iadmusicmat.music.126.net, reject
+host, iadmusicmatvideo.music.126.net, reject
+^https?:\/\/(ipv4|interface\d?)\.music\.163.com\/x?e?api\/ad url reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/[wx]?e?api\/(?:side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get) url reject-dict
+^https?:\/\/music\.163\.com\/x?eapi\/delivery\/(batch-deliver|deliver) url reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/x?eapi\/(?:resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get) url reject-dict
+^https?:\/\/interface\d?\.music\.163.com\/[wx]?e?api\/search\/default url reject-dict
+^https?:\/\/interface\d?\.music\.163.com\/[wx]?e?api\/(?:search\/(chart|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) url reject-dict
+^https?:\/\/interface\d?\.music\.163.com\/x?eapi\/(?:mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) url reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/store\/x?e?api\/(webconfig|entryconfig) url reject-dict
+^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|v\d\/resource\/comment\/floor\/get|v1\/user\/info|resource\/comments\/reply\/preload|comment\/feed\/inserted\/resources\/combined) url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js#LogLevel={{{日志级别}}}
+^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/sp\/flow\/popup\/query url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js#LogLevel={{{日志级别}}}
+^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/tab url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js#FX={{{隐藏发现}}}&MY={{{隐藏漫游}}}&DT={{{隐藏笔记}}}&GZ={{{隐藏关注}}}&SOU={{{隐藏搜索}}}&SY_NAME={{{首页自定义名称}}}&WD_NAME={{{我的自定义名称}}}&MY_NAME={{{漫游自定义名称}}}&DT_NAME={{{笔记自定义名称}}}&FX_NAME={{{发现自定义名称}}}&LogLevel={{{日志级别}}}
+^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/top\/tab url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js#XD={{{顶部心动}}}&YY={{{顶部音乐}}}&BK={{{顶部播客}}}&TS={{{顶部听书}}}&HDTAB={{{显示活动Tab}}}&LogLevel={{{日志级别}}}
+^https?:\/\/((ipv4|interface\d?)\.)?music\.163\.com\/x?e?api\/vipactivity\/app\/cashier\/setting\/get url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js#LogLevel={{{日志级别}}}
+^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)) url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js#PRGG={{{首页问候语}}}&PRDRD={{{每日推荐}}}&PRSCVPT={{{推荐歌单}}}&PRST={{{最近常听}}}&HMPR={{{音乐合伙人}}}&PRRR={{{雷达歌单}}}&PRRK={{{排行榜}}}&PRMST={{{推荐专属歌单}}}&PRCN={{{你的专属歌单}}}&PRPRS={{{私房推荐歌曲}}}&PRRSS={{{红心相似歌曲}}}&LogLevel={{{日志级别}}}
+^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/page\/discovery\/resource\/show url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js#LogLevel={{{日志级别}}}
+^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/position\/show\/resource url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js#LogLevel={{{日志级别}}}
+^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/user\/follow\/users\/mixed\/get url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js#LogLevel={{{日志级别}}}
+^https?:\/\/music\.163\.com\/wyy-settings url script-request-header https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js#LogLevel={{{日志级别}}}

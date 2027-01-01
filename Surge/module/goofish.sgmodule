@@ -1,0 +1,45 @@
+#!name=闲鱼
+#!desc=过滤闲鱼广告，精简部分页面。
+#!icon=https://raw.githubusercontent.com/ioreal4me/icon/main/goofish.png
+
+[Rule]
+USER-AGENT,%E9%97%B2%E9%B1%BC*,REJECT
+AND,((URL-REGEX,^http://amdc\.m\.taobao\.com/amdc/mobileDispatch),(USER-AGENT,%E9%97%B2%E9%B1%BC*)),REJECT
+
+[URL Rewrite]
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0 _ reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0 _ reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0 _ reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0 _ reject-dict
+^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/ _ reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads _ reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate _ reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\.top _ reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.trade\.item\.recommend\.render _ reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.detailpage\.search\.shade\/ _ reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.tab _ reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemessage\.user\.query\.top\.resource _ reject-dict
+
+[Script]
+闲鱼去广告 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-2 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-3 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.group\.myself\.banner\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-4 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-5 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.recommend\.feed\.list, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-6 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.myself\.banner\/1\.0, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-7 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-8 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.activate\.tablist, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-9 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.widget\.refresh\.get, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-10 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.trade\.full\.info, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-11 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.trade\.order\.render\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-12 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-13 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-14 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-15 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-16 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-17 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-18 = type=http-response, pattern=^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+闲鱼去广告-19 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/goofish.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% acs.m.goofish.com, g-acs.m.goofish.com

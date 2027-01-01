@@ -1,0 +1,53 @@
+name: 微博轻享版
+description: 过滤微博轻享版广告，精简部分页面。
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/wb.png
+
+url_rewrites:
+  - match: '^https?://weibointl\.api\.weibo\.cn/portal\.php\?(a=get_searching_info&|ct=feed&a=search_topic&)'
+    location: http://reject-dict/
+  - match: '^https?://api\.weibo\.cn/2/ad/weibointl\?'
+    location: http://reject-dict/
+
+scriptings:
+  - http_response:
+      name: 微博轻享版
+      match: '^https?://api\.weibo\.cn/2/statuses/.*timeline'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
+      body_required: true
+      timeout: 10
+  - http_response:
+      name: 微博轻享版
+      match: '^https?://weibointl\.api\.weibo\.cn/portal\.php\?a=get_coopen_ads&'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
+      body_required: true
+      timeout: 10
+  - http_response:
+      name: 微博轻享版
+      match: '^https?://weibointl\.api\.weibo\.cn/portal\.php\?a=trends&'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
+      body_required: true
+      timeout: 10
+  - http_response:
+      name: 微博轻享版
+      match: '^https?://weibointl\.api\.weibo\.cn/portal\.php\?a=search_topic&'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
+      body_required: true
+      timeout: 10
+  - http_response:
+      name: 微博轻享版
+      match: '^https?://weibointl\.api\.weibo\.cn/portal\.php\?a=user_center&'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
+      body_required: true
+      timeout: 10
+  - http_response:
+      name: 微博搜索去广告
+      match: '^https?://api\.weibo\.cn/2/searchall\?'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
+      max_size: 4194304
+      body_required: true
+      timeout: 10
+
+mitm:
+  hostnames:
+    - api.weibo.cn
+    - weibointl.api.weibo.cn

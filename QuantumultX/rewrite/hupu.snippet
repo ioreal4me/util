@@ -1,0 +1,14 @@
+#!name = 虎扑
+hostname = games.mobileapi.hupu.com, fairy.mobileapi.hupu.com, bbs.mobileapi.hupu.com, goblin.hupu.com, match-api.hupu.com, themis.hupu.com
+(?i)^https://fairy\.mobileapi\.hupu\.com/gallery/getmod2 url reject-dict
+(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/search/v2/hintkeylist url reject-dict
+(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/users/browse/topics url reject-dict
+(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/tag/v1/heatTag url reject-dict
+(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsrankapi/bff/v1/rating/list url reject-dict
+(?i)^https://themis\.hupu\.com/ab url response-body "k":"searchai_iOS","v":"2" response-body "k":"searchai_iOS","v":"0"
+(?i)^https://goblin\.hupu\.com/\d/\d\.\d\.\d+/interfaceAd/getOther url script-echo-response https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
+(?i)^https://goblin\.hupu\.com/\d/\d\.\d\.\d+/reward-free-ad/popup url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
+(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/(bplapi/user/v1/more|buffer/hotList|bplbffapi/device/v1/nav/content|bplcommentapi/bpl/user/score/userspace/score/v2/detail|basketballapi/news/(recommendNewsCommonList|newsCommonList)|bplapi/device/v1/nav/getBottomNav|bpldeviceapi/device/v1/nav/detail|search/(all|v2/suggest)) url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
+(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/(topics/\d|bbsallapi/topics/topicSquareDetail|bbsallapi/lego/data|bbsallapi/tab/cardModule|bbsallapi/recommend/v2/getRecommendList|topics/getTopicThreads|threads/refactor/\d+|threads/\d+|deeptalkcoremsv/api/deeptalk/search/summary/precheck) url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
+(?i)^https://match-api\.hupu\.com/.*/matchallapi/liveTabList url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
+(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/bubbles/queryLatest url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js

@@ -1,0 +1,1 @@
+{"name":"PingMe签到","description":"PingMe每日签到。需要配合抓CK重写获取CK。","task":[{"config":"25 8 * * * https://raw.githubusercontent.com/ioreal4me/util/main/script/task/PingMe.js, tag=PingMe签到, img-url=https://raw.githubusercontent.com/ioreal4me/icon/main/PingMe.png, enabled=true"}]}

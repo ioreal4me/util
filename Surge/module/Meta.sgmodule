@@ -1,0 +1,147 @@
+#!name=Meta
+#!desc=Meta系应用独立设置代理策略。
+#!icon=https://raw.githubusercontent.com/ioreal4me/icon/main/Meta.png
+#!arguments=FACEBOOK_POLICY:Proxy,INSTAGRAM_POLICY:Proxy,MESSENGER_POLICY:Proxy,WHATSAPP_POLICY:Proxy,THREADS_POLICY:Proxy,METAAI_POLICY:Proxy,OCULUS_POLICY:Proxy,WORKPLACE_POLICY:Proxy,DEVELOPER_POLICY:Proxy,CDNIP_POLICY:Proxy
+#!arguments-desc=每个参数独立设置策略组，填配置里已有的策略组名；DIRECT 直连。
+
+[Rule]
+# Facebook
+DOMAIN-SUFFIX,facebook.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,facebook.net,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,facebook.org,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,fb.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,fb.me,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,fb.watch,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,fb.gg,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,fburl.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,fbsbx.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,fbsbx.net,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,thefacebook.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,facebookbrand.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,facebookmail.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,fbworkmail.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,facebookpay.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,facebookportal.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,facebooklive.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,facebookgames.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,freebasics.com,{{{FACEBOOK_POLICY}}}
+DOMAIN-SUFFIX,internet.org,{{{FACEBOOK_POLICY}}}
+# Instagram
+DOMAIN-SUFFIX,instagram.com,{{{INSTAGRAM_POLICY}}}
+DOMAIN-SUFFIX,cdninstagram.com,{{{INSTAGRAM_POLICY}}}
+DOMAIN-SUFFIX,instagram.net,{{{INSTAGRAM_POLICY}}}
+DOMAIN-SUFFIX,cdninstagram.net,{{{INSTAGRAM_POLICY}}}
+DOMAIN-SUFFIX,ig.me,{{{INSTAGRAM_POLICY}}}
+DOMAIN-SUFFIX,igcdn.com,{{{INSTAGRAM_POLICY}}}
+DOMAIN-SUFFIX,igtv.com,{{{INSTAGRAM_POLICY}}}
+DOMAIN-SUFFIX,instagram-brand.com,{{{INSTAGRAM_POLICY}}}
+DOMAIN-SUFFIX,instagram-press.com,{{{INSTAGRAM_POLICY}}}
+DOMAIN-SUFFIX,instagram-engineering.com,{{{INSTAGRAM_POLICY}}}
+# Messenger
+DOMAIN-SUFFIX,messenger.com,{{{MESSENGER_POLICY}}}
+DOMAIN-SUFFIX,fbmessenger.com,{{{MESSENGER_POLICY}}}
+DOMAIN-SUFFIX,m.me,{{{MESSENGER_POLICY}}}
+DOMAIN-SUFFIX,messengerdevelopers.com,{{{MESSENGER_POLICY}}}
+# WhatsApp
+DOMAIN-SUFFIX,whatsapp.com,{{{WHATSAPP_POLICY}}}
+DOMAIN-SUFFIX,whatsapp.net,{{{WHATSAPP_POLICY}}}
+DOMAIN-SUFFIX,whatsapp.biz,{{{WHATSAPP_POLICY}}}
+DOMAIN-SUFFIX,wa.me,{{{WHATSAPP_POLICY}}}
+DOMAIN-SUFFIX,whatsapp.org,{{{WHATSAPP_POLICY}}}
+DOMAIN-SUFFIX,whatsapp.tv,{{{WHATSAPP_POLICY}}}
+DOMAIN-SUFFIX,whatsapp.info,{{{WHATSAPP_POLICY}}}
+DOMAIN-SUFFIX,whatsapp.cc,{{{WHATSAPP_POLICY}}}
+DOMAIN-SUFFIX,whatsappbrand.com,{{{WHATSAPP_POLICY}}}
+# Threads
+DOMAIN-SUFFIX,threads.net,{{{THREADS_POLICY}}}
+DOMAIN-SUFFIX,threads.com,{{{THREADS_POLICY}}}
+DOMAIN-SUFFIX,facebookthreads.net,{{{THREADS_POLICY}}}
+# Meta AI / Muse / Llama
+DOMAIN-SUFFIX,meta.com,{{{METAAI_POLICY}}}
+DOMAIN-SUFFIX,meta.ai,{{{METAAI_POLICY}}}
+DOMAIN-SUFFIX,metaaivm.com,{{{METAAI_POLICY}}}
+DOMAIN-SUFFIX,muse.ai,{{{METAAI_POLICY}}}
+DOMAIN-SUFFIX,llama.com,{{{METAAI_POLICY}}}
+DOMAIN-SUFFIX,metaaiusercontent.com,{{{METAAI_POLICY}}}
+DOMAIN-SUFFIX,atmeta.com,{{{METAAI_POLICY}}}
+# Oculus / Meta Quest
+DOMAIN-SUFFIX,oculus.com,{{{OCULUS_POLICY}}}
+DOMAIN-SUFFIX,oculuscdn.com,{{{OCULUS_POLICY}}}
+DOMAIN-SUFFIX,ocul.us,{{{OCULUS_POLICY}}}
+DOMAIN-SUFFIX,oculusvr.com,{{{OCULUS_POLICY}}}
+DOMAIN-SUFFIX,oculusrift.com,{{{OCULUS_POLICY}}}
+DOMAIN-SUFFIX,oculusconnect.com,{{{OCULUS_POLICY}}}
+DOMAIN-SUFFIX,oculusforbusiness.com,{{{OCULUS_POLICY}}}
+DOMAIN-SUFFIX,buyoculus.com,{{{OCULUS_POLICY}}}
+DOMAIN-SUFFIX,binoculus.com,{{{OCULUS_POLICY}}}
+DOMAIN-SUFFIX,oculus3d.com,{{{OCULUS_POLICY}}}
+DOMAIN-SUFFIX,oculusblog.com,{{{OCULUS_POLICY}}}
+# Workplace
+DOMAIN-SUFFIX,workplace.com,{{{WORKPLACE_POLICY}}}
+DOMAIN-SUFFIX,facebookwork.com,{{{WORKPLACE_POLICY}}}
+DOMAIN-SUFFIX,workplaceusecases.com,{{{WORKPLACE_POLICY}}}
+# Developer / Ads / Payments
+DOMAIN,developers.facebook.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,facebookdevelopers.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,facebookads.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,facebookmarketingpartners.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,facebookblueprint.net,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,accountkit.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,crowdtangle.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,fbthirdpartypixel.net,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,fbthirdpartypixel.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,opengraphprotocol.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,opengraphprotocol.org,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,ogp.me,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,facebookconnect.com,{{{DEVELOPER_POLICY}}}
+# Meta Open Source
+DOMAIN-SUFFIX,reactjs.org,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,reactjs.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,react.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,rocksdb.org,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,hhvm.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,hacklang.org,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,flowtype.org,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,draftjs.org,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,fasttext.cc,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,botorch.org,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,buckbuild.com,{{{DEVELOPER_POLICY}}}
+DOMAIN-SUFFIX,recoiljs.org,{{{DEVELOPER_POLICY}}}
+# CDN / Infrastructure
+DOMAIN-SUFFIX,fbcdn.net,{{{CDNIP_POLICY}}}
+DOMAIN-SUFFIX,fbcdn.com,{{{CDNIP_POLICY}}}
+DOMAIN,fbcdn-a.akamaihd.net,{{{CDNIP_POLICY}}}
+DOMAIN-SUFFIX,fna.fbcdn.net,{{{CDNIP_POLICY}}}
+DOMAIN-SUFFIX,tfbnw.net,{{{CDNIP_POLICY}}}
+DOMAIN-SUFFIX,internalfb.com,{{{CDNIP_POLICY}}}
+DOMAIN-SUFFIX,mcrouter.net,{{{CDNIP_POLICY}}}
+# Domain Keyword
+DOMAIN-KEYWORD,facebook,{{{FACEBOOK_POLICY}}}
+DOMAIN-KEYWORD,instagram,{{{INSTAGRAM_POLICY}}}
+DOMAIN-KEYWORD,whatsapp,{{{WHATSAPP_POLICY}}}
+DOMAIN-KEYWORD,oculus,{{{OCULUS_POLICY}}}
+# IPv4
+IP-CIDR,31.13.24.0/21,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,31.13.64.0/18,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,31.13.96.0/19,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,45.64.40.0/22,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,57.144.0.0/14,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,66.220.144.0/20,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,69.63.176.0/20,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,69.171.224.0/19,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,102.132.96.0/21,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,103.4.96.0/22,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,129.134.0.0/17,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,157.240.0.0/17,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,157.240.192.0/18,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,163.70.128.0/17,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,173.252.64.0/18,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,173.252.96.0/19,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,179.60.192.0/22,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,204.15.20.0/22,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,74.119.76.0/22,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,185.89.216.0/23,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR,185.89.218.0/23,{{{CDNIP_POLICY}}},no-resolve
+# IPv6
+IP-CIDR6,2a03:2880::/32,{{{CDNIP_POLICY}}},no-resolve
+IP-CIDR6,2620:0:1c00::/40,{{{CDNIP_POLICY}}},no-resolve

@@ -1,0 +1,8 @@
+#!name = 米游社
+hostname = bbs-api.miyoushe.com, bbs-api-ab.miyoushe.com, bbs-api-static.miyoushe.com
+^https://bbs-api(-ab)?\.miyoushe\.com/apihub/api/getAppSplash$ url reject-dict
+^https://bbs-api(-ab)?\.miyoushe\.com/apihub/api/getAppStartupData$ url jsonjq-response-body 'delpaths([["data","resp_map","/teenager/api/info"],["data","resp_map","\"/apihub/api/getAppConfig\"","data","get_app_config_response","config","is_show_teenager_mode_btn"],["data","resp_map","\"/apihub/api/getAppConfig\"","data","get_app_config_response","config","teenager_popup_freq_type"]])'
+^https://bbs-api(-ab)?\.miyoushe\.com/apihub/api/getAppConfig$ url jsonjq-response-body 'setpath(["data","config","teenager_popup_freq_type"]; 0) | setpath(["data","config","is_show_teenager_mode_btn"]; 0)'
+^https://bbs-api-ab\.miyoushe\.com/teenager/api/info$ url jsonjq-response-body 'setpath(["data","is_enabled"]; false) | setpath(["data","is_teenager"]; false) | setpath(["data","is_force"]; false)'
+^https://bbs-api(-ab)?\.miyoushe\.com/apihub/api/getHotKeywordAndEvent$ url reject-dict
+^https://bbs-api-static\.miyoushe\.com/search/api/search/pre_keyword\? url reject-dict

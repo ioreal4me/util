@@ -1,0 +1,16 @@
+#!name=WeTalk
+#!desc=WeTalk 每日签到和 5 次视频奖励，打开「我的」页自动获取 CK，导入后在插件页选择策略组。
+#!icon=https://raw.githubusercontent.com/ioreal4me/icon/main/WeTalk.png
+#!arguments=CRON:55 8 * * *,POLICY:Proxy
+#!arguments-desc=CRON: 签到时间，cron 表达式；POLICY: 策略组，必须填配置里已有的策略组名，不要跟随路由
+
+[Rule]
+DOMAIN,api.wetalkapp.com,{{{POLICY}}}
+
+[Script]
+WeTalk获取CK = type=http-request, pattern=^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo), script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/task/WeTalk.js, timeout=10, argument="POLICY={{{POLICY}}}"
+WeTalk保存邀请码 = type=http-response, pattern=^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/task/WeTalk.js, requires-body=true, timeout=10, argument="POLICY={{{POLICY}}}"
+WeTalk签到与5次视频 = type=cron, cronexp="{{{CRON}}}", script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/task/WeTalk.js, timeout=900, wake-system=true, argument="POLICY={{{POLICY}}}"
+
+[MITM]
+hostname = %APPEND% api.wetalkapp.com

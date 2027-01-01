@@ -1,0 +1,232 @@
+name: 京东
+description: 过滤京东广告，精简部分页面，商品详情页嵌入历史价格表。
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/jd.png
+
+rules:
+  - and:
+      match:
+        - domain:
+            match: api.m.jd.com
+        - dest_port:
+            match: "443"
+        - not:
+            match:
+              protocol:
+                match: https
+      policy: REJECT-NO-DROP
+  - and:
+      match:
+        - domain:
+            match: beta-api.m.jd.com
+        - dest_port:
+            match: "443"
+        - not:
+            match:
+              protocol:
+                match: https
+      policy: REJECT-NO-DROP
+  - and:
+      match:
+        - domain_suffix:
+            match: jd.com
+        - protocol:
+            match: quic
+      policy: REJECT-NO-DROP
+  - and:
+      match:
+        - domain_suffix:
+            match: jddj.com
+        - protocol:
+            match: quic
+      policy: REJECT-NO-DROP
+  - and:
+      match:
+        - domain_suffix:
+            match: 360buyimg.com
+        - protocol:
+            match: quic
+      policy: REJECT-NO-DROP
+  - and:
+      match:
+        - domain_suffix:
+            match: 360buy.com
+        - protocol:
+            match: quic
+      policy: REJECT-NO-DROP
+  - and:
+      match:
+        - domain_suffix:
+            match: 3.cn
+        - protocol:
+            match: quic
+      policy: REJECT-NO-DROP
+  - and:
+      match:
+        - domain_suffix:
+            match: jdcloud.com
+        - protocol:
+            match: quic
+      policy: REJECT-NO-DROP
+  - domain:
+      match: dns.jd.com
+      policy: REJECT-NO-DROP
+  - domain:
+      match: httpdns.jdcloud.com
+      policy: REJECT-NO-DROP
+  - ip_cidr:
+      match: 101.124.19.122/32
+      policy: REJECT-NO-DROP
+      no_resolve: true
+  - ip_cidr:
+      match: 103.224.222.208/32
+      policy: REJECT-NO-DROP
+      no_resolve: true
+  - ip_cidr:
+      match: 106.39.206.21/32
+      policy: REJECT-NO-DROP
+      no_resolve: true
+  - ip_cidr:
+      match: 106.39.206.25/32
+      policy: REJECT-NO-DROP
+      no_resolve: true
+  - ip_cidr:
+      match: 106.39.206.70/32
+      policy: REJECT-NO-DROP
+      no_resolve: true
+  - ip_cidr6:
+      match: 2402:db40:5100:1011::5/128
+      policy: REJECT-NO-DROP
+      no_resolve: true
+  - url_regex:
+      match: '^https?://dns\.jd\.com/'
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: jddebug.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: jzt.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: img-x.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: c-nfa.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: cm.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: ad.3.cn
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: bdsp.x.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: bdsp-x.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: dsp-x.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: jd.c-ptsp.com.cn
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: janapi.jd.com
+      policy: REJECT-NO-DROP
+
+header_rewrites:
+  - delete:
+      match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
+      name: j-e-c
+      type: request
+  - delete:
+      match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
+      name: J-E-C
+      type: request
+  - delete:
+      match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
+      name: j-e-h
+      type: request
+  - delete:
+      match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
+      name: J-E-H
+      type: request
+  - delete:
+      match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
+      name: available-dictionary
+      type: request
+  - delete:
+      match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
+      name: Available-Dictionary
+      type: request
+
+map_locals:
+  - match: '^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)(?:&|$)'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":"0","subCode":"0","isShow":"0","msg":"success","result":{},"success":true}'
+  - match: '^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:.*&)?functionId=cornerCarousel(?:&|$)'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":"0","bizCode":"0","message":"success","data":{"cornerInfoList":[]}}'
+  - match: '^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:.*&)?functionId=getBubbleInfo(?:&|$)'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":"0","result":[]}'
+  - match: '^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:.*&)?functionId=searchBoxWord(?:&|$)'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":"0","data":[],"list":[]}'
+  - match: '^https?://color\.jddj\.com/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$)'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":"0","result":[]}'
+  - match: '^https?://storage\.jd\.com/appcms/\d+homeLabel\w*\.json'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{}'
+
+scriptings:
+  - http_response:
+      name: 京东去广告
+      match: '^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|uniformRecommend|queryMessages\w*|msgConfig|welcomeHome|personinfoBusiness|jdDiscoveryFloorWithList|hotSearchTerms|qryAppBabelFloors|queryUpgradeMultiTab|queryWechatDomainActivity_jsf)(?:&|$)'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-lite.js
+      max_size: 2097152
+      timeout: 8
+      body_required: true
+  - http_response:
+      name: 京东去广告-H5浮标
+      match: '^https?://(?:pro|h5static)\.m\.jd\.com/mall/active/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)/'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-lite.js
+      max_size: 2097152
+      timeout: 8
+      body_required: true
+  - http_request:
+      name: 京东比价-慢慢买ck抓取
+      match: '^https://apapia-sqk-weblogic\.manmanbuy\.com/baoliao/center/menu$'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-price.js
+      body_required: true
+  - http_response:
+      name: 京东比价-历史价格
+      match: '^https://in\.m\.jd\.com/product/graphext/\d+\.html'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-price.js
+      timeout: 30
+      body_required: true
+
+mitm:
+  hostnames:
+    - api.m.jd.com
+    - beta-api.m.jd.com
+    - api-ai.jd.com
+    - color.jddj.com
+    - pro.m.jd.com
+    - h5static.m.jd.com
+    - storage.jd.com
+    - in.m.jd.com
+    - apapia-sqk-weblogic.manmanbuy.com

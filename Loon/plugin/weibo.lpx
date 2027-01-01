@@ -1,0 +1,20 @@
+#!name = 微博轻享版
+#!desc = 过滤微博轻享版广告，精简部分页面。
+#!icon = https://raw.githubusercontent.com/ioreal4me/icon/main/wb.png
+#!system = iOS,iPadOS
+#!tag = 去广告
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?(a=get_searching_info&|ct=feed&a=search_topic&)/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/api\.weibo\.cn\/2\/ad\/weibointl\?/ then reject_dict(200)
+
+[Script]
+response if ${url} ~= /^https?:\/\/api\.weibo\.cn\/2\/statuses\/.*timeline/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博轻享版去广告"
+response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_coopen_ads&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博轻享版去广告"
+response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博轻享版去广告"
+response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=search_topic&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博轻享版去广告"
+response if ${url} ~= /^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=user_center&/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博轻享版去广告"
+response if ${url} ~= /^https?:\/\/api\.weibo\.cn\/2\/searchall\?/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js") with requires_body=true, timeout=10, tag="微博搜索去广告"
+
+[Mitm]
+hostname = api.weibo.cn, weibointl.api.weibo.cn

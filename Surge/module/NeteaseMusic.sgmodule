@@ -1,0 +1,36 @@
+#!name=网易云音乐
+#!desc=过滤网易云音乐广告，自定义底部/顶部 Tab。
+#!icon=https://raw.githubusercontent.com/ioreal4me/icon/main/NeteaseMusic_2.png
+#!arguments=FX:0,MY:1,DT:0,GZ:1,SOU:1,SY_NAME:,WD_NAME:,MY_NAME:,DT_NAME:,FX_NAME:,XD:1,YY:0,BK:0,TS:0,HDTAB:0,PRGG:0,PRDRD:0,PRSCVPT:0,PRST:0,HMPR:0,PRRR:1,PRRK:0,PRMST:0,PRCN:1,PRPRS:1,PRRSS:1,LogLevel:info
+#!arguments-desc=FX: [底部 Tab] 隐藏发现；MY: [底部 Tab] 隐藏漫游；DT: [底部 Tab] 隐藏笔记；GZ: [底部 Tab] 隐藏关注；SOU: [底部 Tab] 隐藏搜索；SY_NAME: [底部 Tab] 首页自定义名称，留空保持原名；WD_NAME: [底部 Tab] 我的自定义名称，留空保持原名；MY_NAME: [底部 Tab] 漫游自定义名称，留空保持原名；DT_NAME: [底部 Tab] 笔记自定义名称，留空保持原名；FX_NAME: [底部 Tab] 发现自定义名称，留空保持原名；XD: [顶部 Tab] 心动；YY: [顶部 Tab] 音乐；BK: [顶部 Tab] 播客；TS: [顶部 Tab] 听书；HDTAB: [顶部 Tab] 显示活动 Tab；PRGG: [首页] 问候语；PRDRD: [首页] 每日推荐；PRSCVPT: [首页] 推荐歌单；PRST: [首页] 最近常听；HMPR: [首页] 音乐合伙人；PRRR: [首页] 雷达歌单；PRRK: [首页] 排行榜；PRMST: [首页] 推荐专属歌单；PRCN: [首页] 你的专属歌单；PRPRS: [首页] 私房推荐歌曲；PRRSS: [首页] 红心相似歌曲；LogLevel: [调试] 日志级别，排错时切到 debug 可看到 Settings/handler 内部日志（可选：info/off/error/warn/debug/all，手动填）
+
+[Rule]
+DOMAIN,iadmat.nosdn.127.net,REJECT
+DOMAIN,iadmatapk.nosdn.127.net,REJECT
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,iadmusicmatvideo.music.126.net,REJECT
+
+[URL Rewrite]
+^https?:\/\/(ipv4|interface\d?)\.music\.163.com\/x?e?api\/ad _ reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/[wx]?e?api\/(?:side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get) _ reject-dict
+^https?:\/\/music\.163\.com\/x?eapi\/delivery\/(batch-deliver|deliver) _ reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/x?eapi\/(?:resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get) _ reject-dict
+^https?:\/\/interface\d?\.music\.163.com\/[wx]?e?api\/search\/default _ reject-dict
+^https?:\/\/interface\d?\.music\.163.com\/[wx]?e?api\/(?:search\/(chart|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) _ reject-dict
+^https?:\/\/interface\d?\.music\.163.com\/x?eapi\/(?:mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) _ reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/store\/x?e?api\/(webconfig|entryconfig) _ reject-dict
+
+[Script]
+通用-评论区-广告-红点 = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|v\d\/resource\/comment\/floor\/get|v1\/user\/info|resource\/comments\/reply\/preload|comment\/feed\/inserted\/resources\/combined), script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=20, argument="LogLevel={{{LogLevel}}}"
+免流推广弹窗清空 = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/sp\/flow\/popup\/query, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=20, argument="LogLevel={{{LogLevel}}}"
+底部-Tab = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/tab, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=20, argument="FX={{{FX}}}&MY={{{MY}}}&DT={{{DT}}}&GZ={{{GZ}}}&SOU={{{SOU}}}&SY_NAME={{{SY_NAME}}}&WD_NAME={{{WD_NAME}}}&MY_NAME={{{MY_NAME}}}&DT_NAME={{{DT_NAME}}}&FX_NAME={{{FX_NAME}}}&LogLevel={{{LogLevel}}}"
+顶部-Tab = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/top\/tab, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=20, argument="XD={{{XD}}}&YY={{{YY}}}&BK={{{BK}}}&TS={{{TS}}}&HDTAB={{{HDTAB}}}&LogLevel={{{LogLevel}}}"
+收银台广告 = type=http-response, pattern=^https?:\/\/((ipv4|interface\d?)\.)?music\.163\.com\/x?e?api\/vipactivity\/app\/cashier\/setting\/get, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=20, argument="LogLevel={{{LogLevel}}}"
+首页推荐 = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)), script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=20, argument="PRGG={{{PRGG}}}&PRDRD={{{PRDRD}}}&PRSCVPT={{{PRSCVPT}}}&PRST={{{PRST}}}&HMPR={{{HMPR}}}&PRRR={{{PRRR}}}&PRRK={{{PRRK}}}&PRMST={{{PRMST}}}&PRCN={{{PRCN}}}&PRPRS={{{PRPRS}}}&PRRSS={{{PRRSS}}}&LogLevel={{{LogLevel}}}"
+发现页 = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/page\/discovery\/resource\/show, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=20, argument="LogLevel={{{LogLevel}}}"
+我的页面广告 = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/position\/show\/resource, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=20, argument="LogLevel={{{LogLevel}}}"
+显示未关注你的人 = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/user\/follow\/users\/mixed\/get, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=20, argument="LogLevel={{{LogLevel}}}"
+去广告设置页 = type=http-request, pattern=^https?:\/\/music\.163\.com\/wyy-settings, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/NeteaseMusic.js, timeout=20, argument="LogLevel={{{LogLevel}}}"
+
+[MITM]
+hostname = %APPEND% music.163.com, ipv4.music.163.com, interface.music.163.com, interface*.music.163.com

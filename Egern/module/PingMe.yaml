@@ -1,0 +1,41 @@
+name: PingMe
+
+description: PingMe 每日签到和 5 次视频奖励，打开「我的」页自动获取 CK。
+
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/PingMe.png
+
+compat_arguments:
+  POLICY: PROXY
+
+compat_arguments_desc: "POLICY 必须填明确的策略组名称，不能填 PROXY 跟随路由，跟随路由出口会导致视频奖励次数受限。"
+
+scriptings:
+  - http_request:
+      name: PingMe获取CK
+      match: '^https://api\.pingmeapp\.net/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/task/PingMe.js
+      env:
+        APP: PingMe
+        POLICY: "{{{POLICY}}}"
+      timeout: 10
+  - http_response:
+      name: PingMe保存邀请码
+      match: '^https://api\.pingmeapp\.net/app/getInviteCode'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/task/PingMe.js
+      env:
+        APP: PingMe
+        POLICY: "{{{POLICY}}}"
+      timeout: 10
+      body_required: true
+  - schedule:
+      name: PingMe签到与5次视频
+      cron: "25 8 * * *"
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/task/PingMe.js
+      env:
+        APP: PingMe
+        POLICY: "{{{POLICY}}}"
+      timeout: 900
+
+mitm:
+  hostnames:
+    - api.pingmeapp.net

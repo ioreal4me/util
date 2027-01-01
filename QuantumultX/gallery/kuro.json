@@ -1,0 +1,1 @@
+{"name":"库街区签到","description":"库街区每日签到。需要配合去广告重写获取CK。","task":[{"config":"1 0 * * * https://raw.githubusercontent.com/ioreal4me/util/main/script/task/kuro-sign.js, tag=库街区签到, img-url=https://raw.githubusercontent.com/ioreal4me/icon/main/kuro.png, enabled=true"}]}

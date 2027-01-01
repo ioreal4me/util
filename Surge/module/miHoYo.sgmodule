@@ -1,0 +1,16 @@
+#!name=米游社
+#!desc=过滤米游社广告
+#!icon=https://raw.githubusercontent.com/ioreal4me/icon/main/miHoYo.png
+
+[URL Rewrite]
+(?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppSplash$ _ reject-dict
+(?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getHotKeywordAndEvent$ _ reject-dict
+(?i)^https:\/\/bbs-api-static\.miyoushe\.com\/search\/api\/search\/pre_keyword\? _ reject-dict
+
+[Body Rewrite]
+http-response-jq (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppStartupData$ 'del(.data.resp_map["/teenager/api/info"]) | del(.data.resp_map["\"/apihub/api/getAppConfig\""].data.get_app_config_response.config.is_show_teenager_mode_btn) | del(.data.resp_map["\"/apihub/api/getAppConfig\""].data.get_app_config_response.config.teenager_popup_freq_type)'
+http-response-jq (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppConfig$ '.data.config.teenager_popup_freq_type = 0 | .data.config.is_show_teenager_mode_btn = 0'
+http-response-jq (?i)^https:\/\/bbs-api-ab\.miyoushe\.com\/teenager\/api\/info$ '.data.is_enabled = false | .data.is_teenager = false | .data.is_force = false'
+
+[MITM]
+hostname = %APPEND% bbs-api.miyoushe.com, bbs-api-ab.miyoushe.com

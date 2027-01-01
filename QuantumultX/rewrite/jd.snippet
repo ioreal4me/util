@@ -1,0 +1,29 @@
+#!name = 京东v1
+hostname = api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com
+host, dns.jd.com, reject
+host, httpdns.jdcloud.com, reject
+ip-cidr, 101.124.19.122/32, reject
+ip-cidr, 103.224.222.208/32, reject
+ip-cidr, 106.39.206.21/32, reject
+ip-cidr, 106.39.206.25/32, reject
+ip-cidr, 106.39.206.70/32, reject
+ip6-cidr, 2402:db40:5100:1011::5/128, reject
+host-suffix, jddebug.com, reject
+host-suffix, jzt.jd.com, reject
+host-suffix, img-x.jd.com, reject
+host-suffix, c-nfa.jd.com, reject
+host-suffix, cm.jd.com, reject
+host-suffix, ad.3.cn, reject
+host-suffix, bdsp.x.jd.com, reject
+host-suffix, bdsp-x.jd.com, reject
+host-suffix, dsp-x.jd.com, reject
+host-suffix, jd.c-ptsp.com.cn, reject
+host-suffix, janapi.jd.com, reject
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord)(?:&|$) url script-echo-response https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-local.js
+^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) url script-echo-response https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-local.js
+^https?:\/\/storage\.jd\.com\/appcms\/\d+homeLabel\w*\.json url script-echo-response https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-local.js
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|uniformRecommend|queryMessages\w*|msgConfig|welcomeHome|personinfoBusiness|jdDiscoveryFloorWithList|hotSearchTerms|qryAppBabelFloors|queryUpgradeMultiTab|queryWechatDomainActivity_jsf)(?:&|$) url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-lite.js
+^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-lite.js
+^https:\/\/apapia-sqk-weblogic\.manmanbuy\.com\/baoliao\/center\/menu$ url script-request-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-price.js
+^https:\/\/in\.m\.jd\.com\/product\/graphext\/\d+\.html url script-response-body https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/jd-price.js
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)\/ url request-header (\r\n)(?:[Jj]-[Ee]-[CcHh]|[Aa]vailable-[Dd]ictionary):[^\r\n]* request-header $1X-JD: 1

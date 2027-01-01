@@ -1,0 +1,11 @@
+#!name = 12306
+#!desc = 过滤 12306 广告
+#!icon = https://raw.githubusercontent.com/ioreal4me/icon/main/12306.png
+#!system = iOS,iPadOS
+#!tag = 去广告
+
+[Script]
+request if ${url} ~= /^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList/ then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/12306.js") with requires_body=true, timeout=60, tag="12306"
+
+[Mitm]
+hostname = ad.12306.cn

@@ -1,0 +1,1 @@
+{"name":"WeTalk签到","description":"WeTalk每日签到。需要配合抓CK重写获取CK。","task":[{"config":"55 8 * * * https://raw.githubusercontent.com/ioreal4me/util/main/script/task/WeTalk.js, tag=WeTalk签到, img-url=https://raw.githubusercontent.com/ioreal4me/icon/main/WeTalk.png, enabled=true"}]}

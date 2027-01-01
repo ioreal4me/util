@@ -1,0 +1,28 @@
+#!name=YouTube
+#!desc=去除信息流、搜索、Shorts广告，自定义底栏按钮。
+#!icon=https://raw.githubusercontent.com/ioreal4me/icon/main/YouTube.png
+#!arguments=background_playback:0,playback_region:original,hide_home_shorts:0,hide_shorts_everywhere:0,hide_shorts_tab:0,hide_create_button:0
+#!arguments-desc=background_playback: 后台播放（1=开，0=关），切换 App 或锁屏后, 普通视频的音频继续播放。直播和受限内容仍由 YouTube 决定；playback_region: 播放请求区域，original 保持当前区域。只改播放请求的 client gl 参数, 出口 IP 不变。不影响去广告（可选：original/CN/HK/TW/US/JP/KR/SG/GB/DE/RU，手动填）；hide_home_shorts: 隐藏首页 Shorts，移除首页信息流的 Shorts 货架。其他页面保留, 底部 Shorts 标签有单独开关；hide_shorts_everywhere: 隐藏所有 Shorts 货架，移除 App 所有信息流的 Shorts 货架, 包括使用与首页相同货架布局的搜索结果、订阅和频道页。已包含首页货架, 无需再开首页开关。单个 Shorts 结果和 Shorts 标签保留；hide_shorts_tab: 隐藏 Shorts 标签，移除 App 底栏的 Shorts 按钮。Shorts 仍可从信息流和频道进入。App 会缓存底栏约一小时, 重启 App 后才能看到变化；hide_create_button: 隐藏创建按钮，移除 App 底栏的创建 (+) 按钮。仍可从其他入口上传。App 会缓存底栏约一小时, 重启 App 后才能看到变化
+
+[Rule]
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+
+[URL Rewrite]
+(?i)^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$ _ reject-dict
+
+[Header Rewrite]
+http-response ^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/ header-del Alt-Svc
+
+[Script]
+YouTube-配置请求处理 = type=http-request, pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-request.min.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=10, argument="playback_region={{{playback_region}}}"
+YouTube-Onesie-配置缓存 = type=http-response, pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-response.min.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=10
+YouTube-播放请求与广告配置处理 = type=http-request, pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/player\/ad_break(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-request.min.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=10, argument="playback_region={{{playback_region}}}"
+YouTube-底栏-Shorts-标签与创建按钮 = type=http-response, pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-response.min.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=10, argument="hide_shorts_tab={{{hide_shorts_tab}}}&hide_create_button={{{hide_create_button}}}"
+YouTube-信息流广告与-Shorts-货架处理 = type=http-response, pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(browse|next|search)(\?[^#]*)?$, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-response.min.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=10, argument="hide_home_shorts={{{hide_home_shorts}}}&hide_shorts_everywhere={{{hide_shorts_everywhere}}}"
+YouTube-播放响应与后台播放 = type=http-response, pattern=^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/YouTube-response.min.js, requires-body=true, max-size=2097152, binary-body-mode=true, timeout=10, argument="background_playback={{{background_playback}}}"
+
+[MITM]
+hostname = %APPEND% youtubei.googleapis.com, youtubei-att.googleapis.com, youtube.com, www.youtube.com, m.youtube.com, music.youtube.com, *.googlevideo.com

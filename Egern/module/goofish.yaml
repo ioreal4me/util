@@ -1,0 +1,138 @@
+name: 闲鱼
+description: 过滤闲鱼广告，精简部分页面。
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/goofish.png
+
+rules:
+  # 拒绝 User-Agent 以闲鱼开头的请求。
+  - user_agent:
+      match: '%E9%97%B2%E9%B1%BC*'
+      policy: REJECT
+  # 拒绝闲鱼的 AMDC 调度请求，防止缓存 HTTPDNS 的 IP 后绕过域名拦截。
+  - and:
+      match:
+        - url_regex:
+            match: '^http://amdc\.m\.taobao\.com/amdc/mobileDispatch'
+        - user_agent:
+            match: '%E9%97%B2%E9%B1%BC*'
+      policy: REJECT
+
+url_rewrites:
+  # 去除搜索激活推荐。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.item\.search\.activate/2\.0'
+    location: http://reject-dict/
+  # 去除搜索发现推荐。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search\.discover/1\.0'
+    location: http://reject-dict/
+  # 去除转卖推荐和热门分类。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate/1\.0'
+    location: http://reject-dict/
+  # 去除首页闲鱼币刷新入口。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh/1\.0'
+    location: http://reject-dict/
+  # 去除玩家推荐。
+  - match: '^https://(g-)?acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/'
+    location: http://reject-dict/
+  # 去除开屏广告。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlecommerce\.splash\.ads'
+    location: http://reject-dict/
+  # 去除搜索激活推荐。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.item\.search\.activate'
+    location: http://reject-dict/
+  # 去除本地首页顶部运营位。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.home\.top'
+    location: http://reject-dict/
+  # 去除交易页商品推荐。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.idle\.trade\.item\.recommend\.render'
+    location: http://reject-dict/
+  # 去除商品详情页搜索遮罩推荐。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.detailpage\.search\.shade/'
+    location: http://reject-dict/
+  # 去除商品推荐标签页数据。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.recommend\.tab'
+    location: http://reject-dict/
+  # 去除消息页顶部资源位。
+  - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemessage\.user\.query\.top\.resource'
+    location: http://reject-dict/
+
+body_rewrites:
+  # 删除搜索遮罩层数据。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search\.shade/'
+      filter: 'del(.data)'
+  # 删除用户运营策略列表数据。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.user\.strategy\.list/'
+      filter: 'del(.data)'
+  # 清空我的圈子横幅列表。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.group\.myself\.banner/'
+      filter: '.data.bannerList = []'
+  # 清空关注页常访问列表。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.fun\.follow\.often\.visit'
+      filter: '.data.sections = []'
+  # 关注推荐流只保留已关注用户的内容并停止继续翻页。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.fun\.follow\.recommend\.feed\.list'
+      filter: '.data.nextPage = "false" | .data.sections = (.data.sections | map(select(.cardData.userInfo.attention == "true")))'
+  # 清空圈子我的页面横幅列表。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.circle\.myself\.banner/1\.0'
+      filter: '.data.bannerList = []'
+  # 清空最近访问圈子列表。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.circle\.visited/1\.0'
+      filter: '.data.visitedCircleList = []'
+  # 清空搜索激活标签列表。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search\.activate\.tablist'
+      filter: '.data.tabList = []'
+  # 清空首页顶部挂件列表。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.widget\.refresh\.get'
+      filter: '.data.homeTopList = []'
+  # 删除交易页横幅组件。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.trade\.full\.info'
+      filter: '.data.components = (.data.components | map(select(.render != "bannerVO")))'
+  # 删除订单页权益氛围条和极速买组件。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.trade\.order\.render/'
+      filter: 'del(.data.bottomBarVO.benefitPointAtmosphere) | .data.components = (.data.components | map(select(.render != "meanTimeBuyVO")))'
+  # 清空商品购买推荐流并停止继续翻页。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.buy\.feeds/'
+      filter: '.data.sections = [] | .data.feedsCount = 0 | .data.nextPage = false'
+  # 首页刷新只保留商品卡，删除广告卡、运营卡、海鲜市场卡、聊天室卡、挂件、横幅和顶部列表。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.nextfresh/'
+      filter: 'del(.data.widgetReturnDO) | del(.data.bannerReturnDO) | .data.homeTopList = [] | .data.sections = (.data.sections | map(select(.data.bizType != "AD")) | map(select(.data.bizType != "homepage")) | map(select(.template.name != "fish_home_yunying_card_d3")) | map(select(.template.name != "idlefish_seafood_market")) | map(select(.template.name != "fish_home_chat_room")) | map(select(.data.cardTypeValue == "Item")))'
+  # 删除本地首页广告卡。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.home/'
+      filter: '.data.sections = (.data.sections | map(select(.data.bizType != "AD")))'
+  # 我的页面只保留会员卡等三段，会员卡只留标题和默认背景，清空能力入口列表。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.idle\.user\.page\.my\.adapter/'
+      filter: '.data.container.sections = (.data.container.sections | map(select(.index == "0" or .index == "1" or .index == "3"))) | del(.data.container.sections[0].item.level.exContent.ipList) | del(.data.container.sections[0].item.level.exContent.tag) | del(.data.container.sections[0].item.level.exContent.swiper) | del(.data.container.sections[0].item.redbag) | del(.data.container.sections[0].item.level.exContent.arrowUrl) | del(.data.container.sections[0].item.level.exContent.bubble) | .data.container.sections[0].item.level.exContent.image = "" | .data.container.sections[0].item.level.exContent.tips = "" | .data.ability = []'
+  # 首页圈子只保留前两个入口，顶部只保留主入口和回收入口，清空回收入口右上角标图。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.circle\.list/'
+      filter: '.data.circleList = (.data.circleList | map(select(.circleId == "1" or .circleId == "2"))) | .data.headList = (.data.headList | map(select(.bizCode == "main" or .bizCode == "recycle"))) | .data.next.headList = (.data.next.headList | map(select(.bizCode == "main" or .bizCode == "recycle"))) | .data.headList = (.data.headList | map(if .bizCode == "recycle" then .showInfo.rightTagImage = {} else . end)) | .data.next.headList = (.data.next.headList | map(if .bizCode == "recycle" then .showInfo.rightTagImage = {} else . end))'
+  # 清空商品详情页附近推荐入口的链接、名称、描述、地点和列表。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter/'
+      filter: '.data.targetUrl = "" | .data.trackParams.itemIds = "" | .data.name = "" | .data.desc = "" | .data.poiName = "" | .data.nearbyItemInfoList = []'
+  # 搜索结果删除顶部横条和顶部列表，删除阿里妈妈广告卡、分类选择卡和市场发布卡。
+  - response_jq:
+      match: '^https://g-acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search/'
+      filter: 'del(.data.resultPrefixBar) | .data.topList = [] | .data.resultList = (.data.resultList | map(select(.data.item.main.exContent.isAliMaMaAD != true)) | map(select(.data.item.main.exContent.isAliMaMaAD != "true")) | map(select(.data.template.name != "idlefish_search_card_category_select")) | map(select(.data.template.name != "idlefish_search_spu_market_publish")))'
+  # 删除本地流活动入口卡。
+  - response_jq:
+      match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.flow\.plat\.section'
+      filter: '.data.data.components = (.data.data.components | map(select(.key != "fish_home_activity_enter_cardV1")))'
+
+mitm:
+  hostnames:
+    - acs.m.goofish.com
+    - g-acs.m.goofish.com

@@ -1,0 +1,43 @@
+#!name = 虎扑
+#!desc = 过滤虎扑广告
+#!icon = https://raw.githubusercontent.com/ioreal4me/icon/main/hupu.png
+#!system = iOS,iPadOS
+#!tag = 去广告
+
+[Rule]
+DOMAIN-SUFFIX,goblin.hupu.com,DIRECT
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/fairy\.mobileapi\.hupu\.com\/gallery\/getmod2/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/v2\/hintkeylist/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/users\/browse\/topics/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/tag\/v1\/heatTag/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsrankapi\/bff\/v1\/rating\/list/i then reject_dict(200)
+
+response if ${url} ~= /^https?:\/\/goblin\.hupu\.com\/\d+\/[\d.]+\/interfaceAd\/getOther\//i then response.body.mock("json", `{"ad_code":-41,"show_type":0,"ads":[]}`, 200)
+
+[Script]
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/topics\/\d/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/topics\/topicSquareDetail/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/lego\/data/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplbffapi\/device\/v1\/nav\/content/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/tab\/cardModule/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplcommentapi\/bpl\/user\/score\/userspace\/score\/v2\/detail/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/goblin\.hupu\.com\/\d\/\d\.\d\.\d+\/reward-free-ad\/popup/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/recommend\/v2\/getRecommendList/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/topics\/getTopicThreads/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/basketballapi\/news\/(recommendNewsCommonList|newsCommonList)/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/match-api\.hupu\.com\/.*\/matchallapi\/liveTabList/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/device\/v1\/nav\/getBottomNav/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bpldeviceapi\/device\/v1\/nav\/detail/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/threads\/refactor\/\d+/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/threads\/\d+/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/deeptalkcoremsv\/api\/deeptalk\/search\/summary\/precheck/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/themis\.hupu\.com\/ab/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/(all|v2\/suggest)/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/bubbles\/queryLatest/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
+
+[Mitm]
+hostname = games.mobileapi.hupu.com, fairy.mobileapi.hupu.com, bbs.mobileapi.hupu.com, goblin.hupu.com, match-api.hupu.com, themis.hupu.com
