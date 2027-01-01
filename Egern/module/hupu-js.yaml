@@ -20,6 +20,12 @@ url_rewrites:
     location: http://reject-dict/
 
 scriptings:
+  - http_request:
+      name: 虎扑
+      match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/device/v1/nav/updateNav'
+      script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js
+      body_required: true
+      timeout: 10
   - http_response:
       name: 虎扑
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplapi/user/v1/more'

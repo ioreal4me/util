@@ -83,6 +83,28 @@
     return pattern.test(value);
   }
 
+  // 频道自定义接口把 newNavList 的顺序和关注状态同步到存的那份列表。
+  if (typeof $response === 'undefined' &&
+      /^https:\/\/games\.mobileapi\.hupu\.com\/\d+\/[\d.]+\/bplapi\/device\/v1\/nav\/updateNav/i.test(url)) {
+    var savedNavObj = storeGet('hupu_nav');
+    if (savedNavObj && $request.body) {
+      var navObj = JSON.parse(savedNavObj);
+      var order = JSON.parse($request.body).newNavList || [];
+      var byEn = {};
+      navObj.result.topNav.navs.forEach(function (n) { byEn[n.en] = n; });
+      var sorted = [];
+      order.forEach(function (item) {
+        var nav = byEn[item.en];
+        if (nav) { nav.isFollow = item.followStatus === 1; sorted.push(nav); delete byEn[item.en]; }
+      });
+      Object.keys(byEn).forEach(function (en) { sorted.push(byEn[en]); });
+      navObj.result.topNav.navs = sorted;
+      storeSet('hupu_nav', JSON.stringify(navObj));
+    }
+    doneKeep();
+    return;
+  }
+
   // 开屏广告接口在请求阶段直接返回无广告响应，响应体固定为 ad_code 为 -41 且 ads 为空数组。
   if (typeof $response === 'undefined') {
     if (/^https?:\/\/goblin\.hupu\.com\/\d+\/[\d.]+\/interfaceAd\/getOther\//i.test(url)) {

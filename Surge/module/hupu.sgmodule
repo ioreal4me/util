@@ -16,6 +16,7 @@ DOMAIN-SUFFIX,goblin.hupu.com,DIRECT
 (?i)^https?:\/\/goblin\.hupu\.com\/\d+\/[\d.]+\/interfaceAd\/getOther\/ data-type=base64 data="eyJhZF9jb2RlIjotNDEsInNob3dfdHlwZSI6MCwiYWRzIjpbXX0=" status-code=200 header="Content-Type:application/json"
 
 [Script]
+虎扑频道自定义 = type=http-request, pattern=(?i)^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/device\/v1\/nav\/updateNav, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js, requires-body=true, timeout=10
 虎扑去广告 = type=http-response, pattern=(?i)^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js, requires-body=true, timeout=10
 虎扑去广告-2 = type=http-response, pattern=(?i)^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js, requires-body=true, timeout=10
 虎扑去广告-3 = type=http-response, pattern=(?i)^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/topics\/\d, script-path=https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js, requires-body=true, timeout=10
