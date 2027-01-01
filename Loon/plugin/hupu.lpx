@@ -17,6 +17,7 @@ request if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbs
 response if ${url} ~= /^https?:\/\/goblin\.hupu\.com\/\d+\/[\d.]+\/interfaceAd\/getOther\//i then response.body.mock("json", `{"ad_code":-41,"show_type":0,"ads":[]}`, 200)
 
 [Script]
+request if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/device\/v1\/nav\/updateNav/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
 response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
 response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
 response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/topics\/\d/i then script("https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/hupu.js") with requires_body=true, timeout=10, tag="虎扑去广告"
