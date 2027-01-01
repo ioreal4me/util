@@ -10,37 +10,37 @@ url_rewrites:
 
 scriptings:
   - http_response:
-      name: 微博轻享版
+      name: 时间线去广告
       match: '^https?://api\.weibo\.cn/2/statuses/.*timeline'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 微博轻享版
+      name: 开屏广告关闭
       match: '^https?://weibointl\.api\.weibo\.cn/portal\.php\?a=get_coopen_ads&'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 微博轻享版
+      name: 热搜页清理
       match: '^https?://weibointl\.api\.weibo\.cn/portal\.php\?a=trends&'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 微博轻享版
+      name: 搜索话题清理
       match: '^https?://weibointl\.api\.weibo\.cn/portal\.php\?a=search_topic&'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 微博轻享版
+      name: 我的页清理
       match: '^https?://weibointl\.api\.weibo\.cn/portal\.php\?a=user_center&'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
       body_required: true
       timeout: 10
   - http_response:
-      name: 微博搜索去广告
+      name: 搜索结果清理
       match: '^https?://api\.weibo\.cn/2/searchall\?'
       script_url: https://raw.githubusercontent.com/ioreal4me/util/main/script/rewrite/weibo.js
       max_size: 4194304
